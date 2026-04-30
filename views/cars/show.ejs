@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-body p-4">
+          <h2 class="card-title text-center mb-4">Car Details</h2>
+
+          <ul class="list-group list-group-flush mb-3">
+            <li class="list-group-item">
+              <strong>Car Name:</strong> <%= car.carName %>
+            </li>
+            <li class="list-group-item">
+              <strong>Price:</strong> ₹<%= car.price.toLocaleString() %>
+            </li>
+            <li class="list-group-item">
+              <strong>Seater:</strong> <%= car.seater %>
+            </li>
+            <li class="list-group-item">
+              <strong>Created At:</strong> <%= car.createdAt.toLocaleDateString() %>
+            </li>
+          </ul>
+
+          <div class="d-flex gap-2">
+            <a href="/car" class="btn btn-secondary flex-fill">Back to Cars</a>
+            <a href="/car/<%= car._id %>/edit" class="btn btn-warning flex-fill">Edit</a>
+            <form action="/car/<%= car._id %>?_method=DELETE" method="POST" class="flex-fill">
+              <button type="submit" class="btn btn-danger w-100" onclick="return confirm('Are you sure?')">Delete</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
